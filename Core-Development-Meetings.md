@@ -2,6 +2,7 @@ Once a month, the core contributors to Easy Digital Downloads get together and h
 
 These meetings are open to the public and anyone that wishes to contribute or just listen in is welcome to join.
 
+**Next meeting**: Thursday, December 18, 2014 at 6 PM Central Standard Time in [Google Hangouts](https://plus.google.com/u/0/events/c2rnkjledn9thuqlj0nrrm3a8vc).
 The following topics may be included:
 
 - Open bug reports
