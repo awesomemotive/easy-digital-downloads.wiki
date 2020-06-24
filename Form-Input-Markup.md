@@ -5,26 +5,38 @@ In Easy Digital Downloads 3.0, we are actively working to make admin side forms 
 2. This is still in development. At this time, we _do not_ recommend adoption by third parties, as the recommendations may change.
 3. This is not intended to be a complete list at this time.
 
+WordPress Core provides additional basic classes which can be used with some inputs:
+- `small-text`
+- `regular-text`
+- `large-text`
+
+Any variables used should be properly escaped: generally `esc_attr` for attributes, and `esc_html` or `esc_html_e` for labels.
+
+Labels should be properly linked to the related input using `for`. If a visible label is not appropriate, consider using `screen-reader-text` as an additional class on the label, which will hide it visually, but keep the label/input relationship semantic and accessible.
+
 ## Checkbox Inputs
 ```html
 <div class="edd-form-group">
 	<div class="edd-form-group__control">
-		<input type="checkbox" name="edd-unlimited-downloads" id="edd_unlimited_downloads" class="edd-form-group__input" value="1"<?php checked( true, $unlimited, true ); ?>/>
+		<input type="checkbox" id="edd-sample-checkbox" class="edd-form-group__input" value="1" />
 
-		<label for="edd_unlimited_downloads">
-		<?php esc_html_e( 'Unlimited Downloads', 'easy-digital-downloads' ); ?></label>
+		<label for="edd-sample-checkbox">Checkbox Label</label>
 	</div>
 </div>
+```
+
+## Descriptions
+When adding text to help clarify the purpose of an input, use the WordPress Core `description` class in addition to `edd-form-group__help`.
+```html
+<p class="edd-form-group__help description">Help</p>
 ```
 
 ## Number Inputs
 ```html
 <div class="edd-form-group">
-    <label for="quantity" class="edd-form-group__label screen-reader-text">
-        <?php esc_html_e( 'Quantity', 'easy-digital-downloads' ); ?>
-    </label>
+    <label for="edd-sample-number" class="edd-form-group__label">Sample Number</label>
     <div class="edd-form-group__control">
-        <input type="number" class="edd-add-order-quantity edd-form-group__input" value="1" step="1" min="1" name="quantity" />
+        <input type="number" id="edd-sample-number" class="edd-form-group__input" value="1" step="1" min="1" />
     </div>
 </div>
 ```
@@ -32,34 +44,27 @@ In Easy Digital Downloads 3.0, we are actively working to make admin side forms 
 ## Radio Inputs
 ```html
 <fieldset class="edd-form-group">
-	<legend class="edd-form-group__label">
-		<?php _e( 'Send email receipt to', 'easy-digital-downloads' ); ?>
-	</legend>
+	<legend class="edd-form-group__label">Label for Group</label>
 
-	<?php foreach ( $all_emails as $key => $email ) : ?>
-	<div class="edd-form-group__control is-radio">
-		<input id="<?php echo rawurlencode( sanitize_email( $email ) ); ?>" class="edd-form-group__input" name="edd-order-resend-receipt-address" type="radio" value="<?php echo rawurlencode( sanitize_email( $email ) ); ?>" <?php checked( true, ( 'primary' === $key ) ); ?> />
-
-		<label for="<?php echo rawurlencode( sanitize_email( $email ) ); ?>">
-			<?php echo esc_attr( $email ); ?>
-		</label>
+	<div class="edd-form-group__control">
+		<input type="radio" class="edd-form-group__input" id="edd-sample-radio-input-1" />
+ 		<label for="edd-sample-radio-input-1">Radio 1</label>
 	</div>
-	<?php endforeach; ?>
 
-	<p class="edd-form-group__help description">
-		<?php echo esc_html( $help ); ?>
-	</p>
+	<div class="edd-form-group__control">
+		<input type="radio" class="edd-form-group__input" id="edd-sample-radio-input-2" />
+		<label for="edd-sample-radio-input-2">Radio 2</label>
+	</div>
 </fieldset>
 ```
 
 ## Text Inputs
 ```html
 <div class="edd-form-group">
-	<label for="edd-new-customer-first-name" class="edd-form-group__label">
-		<?php esc_html_e( 'First Name', 'easy-digital-downloads' ); ?>
-    </label>
-    <div class="edd-form-group__control">
-        <input type="text" class="edd-form-group__input regular-text" name="edd-new-customer-first-name" id="edd-new-customer-first-name">
-    </div>
+	<label class="edd-form-group__label" for="edd_sample_text_input">Label</label>
+	<div class="edd-form-group__control">
+		<input type="text" class="edd-form-group__input regular-text" id="edd_sample_text_input" />
+	</div>
+	<p class="edd-form-group__help description">Help</p>
 </div>
 ```
