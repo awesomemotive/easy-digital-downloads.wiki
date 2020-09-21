@@ -44,7 +44,7 @@ When adding text to help clarify the purpose of an input, use the WordPress Core
 ## Radio Inputs
 ```html
 <fieldset class="edd-form-group">
-	<legend class="edd-form-group__label">Label for Group</label>
+	<legend class="edd-form-group__label">Label for Group</legend>
 
 	<div class="edd-form-group__control">
 		<input type="radio" class="edd-form-group__input" id="edd-sample-radio-input-1" />
