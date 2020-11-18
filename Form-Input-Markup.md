@@ -68,3 +68,14 @@ When adding text to help clarify the purpose of an input, use the WordPress Core
 	<p class="edd-form-group__help description">Help</p>
 </div>
 ```
+
+## Currency Inputs
+Some inputs, such as currency fields, require extra markup. In these cases, the `edd-form-group__control` container will wrap around a span containing the currency symbol, as well as the input.
+```html
+<div class="edd-form-group edd-form-row__column">
+	<label class="edd-form-group__label" for="edd_currency">Label</label>
+	<div class="edd-form-group__control">
+		<span class="edd-amount-control__currency is-before">$</span> <input type="number" min="0" step="0.01" class="edd-form-group__input small-text" value="5" id="edd_currency" name="edd_currency">
+	</div>
+</div>
+```
